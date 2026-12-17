@@ -19,7 +19,7 @@
 [![LibCST](https://img.shields.io/badge/LibCST-1.x-2c5f7d)](https://libcst.readthedocs.io/)
 [![Status](https://img.shields.io/badge/status-experimental--design-blue)]()
 [![Scope](https://img.shields.io/badge/scope-function--level-orange)]()
-[![Site](https://img.shields.io/badge/site-autopoietic.netlify.app-00c7b7)](https://autopoietic.netlify.app)
+[![Site](https://img.shields.io/badge/site-gitdeeper15.github.io%2Fautopoietic-00c7b7)](https://gitdeeper15.github.io/autopoietic/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-27ae60)](LICENSE)
 
 ---
@@ -455,7 +455,8 @@ See [`RESEARCH_PAPER/`](RESEARCH_PAPER/) for the full manuscript.
 | Figshare | [doi.org/10.6084/m9.figshare.32525466](https://doi.org/10.6084/m9.figshare.32525466) | Secondary citable archive |
 | OSF Preregistration | [doi.org/10.17605/OSF.IO/RA2X6](https://doi.org/10.17605/OSF.IO/RA2X6) | Pre-registered study protocol |
 | Internet Archive | [archive.org/details/osf-registrations-ra2x6-v1](https://archive.org/details/osf-registrations-ra2x6-v1) | Permanent archival copy of OSF registration |
-| Website | [autopoietic.netlify.app](https://autopoietic.netlify.app) | Live documentation and dashboard |
+| Website (primary) | [gitdeeper15.github.io/autopoietic](https://gitdeeper15.github.io/autopoietic/) | GitHub Pages (primary) |
+| Website (backup) | [autopoietic.netlify.app](https://autopoietic.netlify.app/) | Netlify (backup) |
 | ORCID | [orcid.org/0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) | Researcher identity |
 
 ---
