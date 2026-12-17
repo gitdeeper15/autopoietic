@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Autopoietic Code Rewriting</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .dashboard-section {
+    padding: 2.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .data-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .data-panel h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--violet2);
+  }
+
+  .data-panel .desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border2);
+    font-size: 0.83rem;
+    gap: 1rem;
+  }
+
+  .meta-row:last-child { border-bottom: none; }
+
+  .meta-key {
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .meta-val {
+    font-family: 'DM Mono', monospace;
+    color: var(--white);
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .disclaimer {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    background: rgba(196,124,26,0.08);
+    border: 1px solid rgba(196,124,26,0.3);
+    border-radius: 8px;
+    color: var(--amber);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  .stat-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .stat-item {
+    background: rgba(16,22,34,0.5);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  .stat-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-item-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--blue), var(--violet2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-item-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .status-big {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(142,68,173,0.08);
+    border: 1px solid rgba(142,68,173,0.3);
+    border-radius: 8px;
+    margin-top: 0.8rem;
+  }
+
+  .status-big .icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .status-big .text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.83rem;
+    line-height: 1.7;
+  }
+
+  .status-big .text strong {
+    color: var(--violet2);
+    font-weight: 600;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 80px;
+    gap: 1rem;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+  }
+
+  .bar-label { color: var(--muted); }
+
+  .bar-track {
+    height: 20px;
+    background: rgba(52,152,219,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .bar-segment {
+    height: 100%;
+    transition: width 0.3s;
+  }
+
+  .bar-segment.pass { background: var(--teal2); }
+  .bar-segment.fail { background: var(--red); }
+  .bar-segment.pending { background: var(--amber); }
+
+  .bar-value { text-align: right; color: var(--white); }
+
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+
+  .legend-dot {
+    width: 12px; height: 12px; border-radius: 2px;
+  }
+
+  .legend-dot.pass { background: var(--teal2); }
+  .legend-dot.fail { background: var(--red); }
+  .legend-dot.pending { background: var(--amber); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Autopoietic</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://gitlab.com/gitdeeper15/autopoietic" class="nav-cta">View on GitLab</a>
+</nav>
+
+<main>
+
+<section class="dashboard-section">
+  <div class="section-label">Implementation Dashboard</div>
+  <h1 class="section-title">Autopoietic — Phase I Status</h1>
+  <p class="section-desc">
+    Live view of implementation status: module-by-module tests,
+    verification layer completion, and Phase I closure.
+    All values reflect the state at <code>v0.2.0-implementation</code>.
+  </p>
+
+  <!-- METADATA -->
+  <div class="data-panel">
+    <h3>Project Metadata</h3>
+    <div class="meta-row">
+      <span class="meta-key">Project</span>
+      <span class="meta-val">Autopoietic Code Rewriting</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Version</span>
+      <span class="meta-val">0.2.0-implementation</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Phase</span>
+      <span class="meta-val">Phase I — Verification Complete</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Scope</span>
+      <span class="meta-val">Function-Level, Stateless, Python 3.11+</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Test Environment</span>
+      <span class="meta-val">Python 3.13.13, libcst 1.9.0, pytest 9.0.3</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Invariant Layers</span>
+      <span class="meta-val">S1–S6, T1–T5, B1–B4</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Total Tests</span>
+      <span class="meta-val">118/118 passing</span>
+    </div>
+    <div class="disclaimer">
+      ⚠ No pilot executed. No empirical data collected.
+      Phase I establishes implementation and verification, not empirical results.
+    </div>
+  </div>
+
+  <!-- CORE SUMMARY -->
+  <div class="data-panel">
+    <h3>Core Status</h3>
+    <div class="status-big">
+      <div class="icon">✅</div>
+      <div class="text">
+        <strong>Phase I Complete:</strong> 8 modules · 118/118 tests passing · flake8 = 0 errors
+      </div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-item">
+        <div class="stat-item-label">Tests Passing</div>
+        <div class="stat-item-value">118</div>
+        <div class="stat-item-sub">across 8 modules</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item-label">Modules</div>
+        <div class="stat-item-value">8</div>
+        <div class="stat-item-sub">core + invariants + sandbox</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item-label">Invariant Layers</div>
+        <div class="stat-item-value">3</div>
+        <div class="stat-item-sub">Syntactic · Structural · Behavioral</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item-label">Transformations</div>
+        <div class="stat-item-value">4</div>
+        <div class="stat-item-sub">CF · AS · DBE · LVR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE BREAKDOWN -->
+  <div class="data-panel">
+    <h3>Module-by-Module Tests</h3>
+    <p class="desc">Each module has its own test suite. All tests pass at v0.2.0-implementation.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Layer</th>
+            <th>Tests</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>core/extractor.py</td><td>Core — Extraction</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>core/transformer.py</td><td>Core — Transformation</td><td>4</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>core/deployer.py</td><td>Core — Deployment</td><td>19</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>invariants/syntactic.py</td><td>I_s (S1–S6)</td><td>22</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>invariants/structural.py</td><td>I_t (T1–T5)</td><td>23</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>invariants/behavioral.py</td><td>I_b (B1–B4)</td><td>18</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>sandbox/isolated_runner.py</td><td>Sandbox — Isolation</td><td>17</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>sandbox/differential.py</td><td>Sandbox — Differential</td><td>12</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr style="font-weight:bold; border-top:2px solid var(--border);">
+            <td>Total</td><td></td><td>118</td><td><span class="badge badge-ok">118/118</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LAYER PROGRESS -->
+  <div class="data-panel">
+    <h3>Verification Layer Progress</h3>
+    <p class="desc">Each layer is fully implemented and tested. No layer depends on another for correctness.</p>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <span class="bar-label">Syntactic (S1–S6)</span>
+        <div class="bar-track"><div class="bar-segment pass" style="width:100%;"></div></div>
+        <span class="bar-value">22/22</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Structural (T1–T5)</span>
+        <div class="bar-track"><div class="bar-segment pass" style="width:100%;"></div></div>
+        <span class="bar-value">23/23</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Behavioral (B1–B4)</span>
+        <div class="bar-track"><div class="bar-segment pass" style="width:100%;"></div></div>
+        <span class="bar-value">18/18</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Sandbox (Isolation + Diff)</span>
+        <div class="bar-track"><div class="bar-segment pass" style="width:100%;"></div></div>
+        <span class="bar-value">29/29</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Core (Extractor + Transf. + Deployer)</span>
+        <div class="bar-track"><div class="bar-segment pass" style="width:100%;"></div></div>
+        <span class="bar-value">26/26</span>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot pass"></div> Complete</div>
+      <div class="legend-item"><div class="legend-dot pending"></div> In Progress</div>
+      <div class="legend-item"><div class="legend-dot fail"></div> Not Started</div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="data-panel">
+    <h3>Roadmap</h3>
+    <p class="desc">Phase I is closed at v0.2.0-implementation. Subsequent phases are conditional.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>Precondition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Phase I — Function-Level</td>
+            <td>0.2.0-implementation</td>
+            <td><span class="badge badge-ok">Complete</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Pilot Study</td>
+            <td>0.3.0-pilot</td>
+            <td><span class="badge badge-warn">Not started</span></td>
+            <td>Phase I complete</td>
+          </tr>
+          <tr>
+            <td>Module-Level Rewriting</td>
+            <td>0.4.0-module-level</td>
+            <td><span class="badge badge-warn">Conditional</span></td>
+            <td>Pilot transition criteria: TSR ≥ 90%, UDR ≥ 95%, OH ≤ 2×, rollback = 100%</td>
+          </tr>
+          <tr>
+            <td>Stateful Support</td>
+            <td>1.0.0-stateful</td>
+            <td><span class="badge badge-warn">Deferred</span></td>
+            <td>Module-level validated + SRF measured</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DOCS -->
+  <div class="data-panel">
+    <h3>Documentation</h3>
+    <p class="desc">The formal specification is documented and available in the repository.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Location</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Invariants Specification</td>
+            <td><code>DOCS/invariants_spec.md</code></td>
+            <td><span class="badge badge-ok">Complete</span></td>
+          </tr>
+          <tr>
+            <td>Experiment Protocol</td>
+            <td><code>DOCS/experiment_protocol.md</code></td>
+            <td><span class="badge badge-ok">Complete</span></td>
+          </tr>
+          <tr>
+            <td>README</td>
+            <td><code>README.md</code></td>
+            <td><span class="badge badge-ok">Complete</span></td>
+          </tr>
+          <tr>
+            <td>CHANGELOG</td>
+            <td><code>CHANGELOG.md</code></td>
+            <td><span class="badge badge-ok">Complete</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Autopoietic</div>
+        <p>Autopoietic Code Rewriting — Controlled Runtime AST Transformation inside Isolated Execution Environments.</p>
+        <p>Phase I complete. No pilot executed.</p>
+        <div class="footer-meta">
+          Version 0.2.0-implementation · AUTO-PROTO-01<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a></li>
+          <li><a href="https://github.com/gitdeeper15/autopoietic">GitHub</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/autopoietic">Bitbucket</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/autopoietic">Codeberg</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic/-/blob/main/RESEARCH_PAPER/">Research Paper</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © Autopoietic 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a>
+        <a href="https://github.com/gitdeeper15/autopoietic">GitHub</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

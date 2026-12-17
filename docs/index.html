@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autopoietic Code Rewriting — Controlled Runtime AST Transformation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Autopoietic</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://gitlab.com/gitdeeper15/autopoietic" class="nav-cta">View on GitLab</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    AUTO-PROTO-01 · v0.2.0-implementation · Phase I Complete
+  </div>
+  <h1><span class="c-b">Auto</span><span class="c-t">poietic</span></h1>
+  <p class="hero-sub">
+    Controlled Runtime AST Transformation inside Isolated Execution Environments<br/>
+    Stability Conditions · Structural Invariants · Differential Verification · Controlled Deployment
+  </p>
+  <div class="hero-quote">
+    "The ability to generate a modified program is separated<br/>
+    from the ability to establish its admissibility."
+  </div>
+  <div class="hero-actions">
+    <a href="dashboard.html" class="btn-primary">View Dashboard →</a>
+    <a href="documentation.html" class="btn-ghost">Documentation</a>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-n">118</div><div class="stat-l">Tests Passing</div></div>
+  <div class="stat"><div class="stat-n">8</div><div class="stat-l">Modules Complete</div></div>
+  <div class="stat"><div class="stat-n">3</div><div class="stat-l">Invariant Layers</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Transformations</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Operational Dimensions</div></div>
+  <div class="stat"><div class="stat-n">0</div><div class="stat-l">Pilot Runs</div></div>
+</div>
+
+<section class="section">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Separating Code Generation from Code Admissibility</h2>
+  <p class="section-desc">
+    A program transformation may produce syntactically valid source while introducing
+    structural inconsistencies or behavioral regressions. Runtime code rewriting
+    therefore cannot be validated by a single check. It requires layered evidence.
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--teal2); margin-bottom:0.5rem;">LAYER I_s</div>
+      <h3 style="font-family:'Syne',sans-serif; margin-bottom:0.5rem;">Syntactic</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Does P₁ parse? Is the signature preserved? Are imports and decorators unchanged?
+        S1–S6 cover formal validity.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--red); margin-bottom:0.5rem;">LAYER I_t</div>
+      <h3 style="font-family:'Syne',sans-serif; margin-bottom:0.5rem;">Structural</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Do all names have bindings? Are dependency cycles valid? Are there orphan
+        variables? T1–T5 cover relational integrity.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--violet2); margin-bottom:0.5rem;">LAYER I_b</div>
+      <h3 style="font-family:'Syne',sans-serif; margin-bottom:0.5rem;">Behavioral</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Do return values, exceptions, and stdout match over a corpus?
+        Are there new side effects? B1–B4 cover observable behavior.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Four Operational Dimensions</div>
+  <h2 class="section-title">No Dimension Guarantees Another</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3 style="font-family:'Syne',sans-serif; font-size:1rem; margin-bottom:0.6rem;">Isolation</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Can candidate execution be separated from the original process?
+        Evaluated via multiprocessing tests.
+      </p>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Syne',sans-serif; font-size:1rem; margin-bottom:0.6rem;">Verification</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Does the candidate satisfy defined acceptance conditions?
+        Evaluated via I_s ∧ I_t ∧ I_b.
+      </p>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Syne',sans-serif; font-size:1rem; margin-bottom:0.6rem;">Transition Integrity</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Can activation occur without partial or inconsistent deployment?
+        Evaluated via atomic swap.
+      </p>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Syne',sans-serif; font-size:1rem; margin-bottom:0.6rem;">Recoverability</h3>
+      <p style="font-size:0.85rem; color:var(--muted);">
+        Can the previous required state be restored? Evaluated via rollback
+        and State Restoration Fidelity (deferred).
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Current Status</div>
+  <h2 class="section-title">Phase I Complete · 118/118 Tests</h2>
+  <div class="status-box">
+    <div class="status-row">
+      <span class="status-key">Core — Extraction (extractor.py)</span>
+      <span class="badge badge-ok">Complete · 3 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Core — Transformation (transformer.py)</span>
+      <span class="badge badge-ok">Complete · 4 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Core — Deployer (deployer.py)</span>
+      <span class="badge badge-ok">Complete · 19 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Invariants — Syntactic (S1–S6)</span>
+      <span class="badge badge-ok">Complete · 22 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Invariants — Structural (T1–T5)</span>
+      <span class="badge badge-ok">Complete · 23 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Invariants — Behavioral (B1–B4)</span>
+      <span class="badge badge-ok">Complete · 18 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Sandbox — Isolation (isolated_runner.py)</span>
+      <span class="badge badge-ok">Complete · 17 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Sandbox — Differential (differential.py)</span>
+      <span class="badge badge-ok">Complete · 12 tests</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Pilot study (0.3.0-pilot)</span>
+      <span class="badge badge-warn">Not started</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Module-level rewriting (0.4.0)</span>
+      <span class="badge badge-warn">Conditional</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Stateful support (1.0.0)</span>
+      <span class="badge badge-warn">Deferred</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="text-align:center;">
+  <div class="section-label">Implementation Dashboard</div>
+  <h2 class="section-title">View Test Results</h2>
+  <p class="section-desc" style="margin-left:auto; margin-right:auto;">
+    Live view of implementation status: module-by-module tests,
+    Phase I completion, and roadmap.
+  </p>
+  <a href="dashboard.html" class="btn-primary" style="font-size:1rem; padding:0.9rem 2.5rem;">
+    Open Dashboard →
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Autopoietic</div>
+        <p>Autopoietic Code Rewriting — Controlled Runtime AST Transformation inside Isolated Execution Environments.</p>
+        <p>Phase I complete. No pilot executed.</p>
+        <div class="footer-meta">
+          Version 0.2.0-implementation · AUTO-PROTO-01<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a></li>
+          <li><a href="https://github.com/gitdeeper15/autopoietic">GitHub</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/autopoietic">Bitbucket</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/autopoietic">Codeberg</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic/-/blob/main/RESEARCH_PAPER/">Research Paper</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © Autopoietic 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a>
+        <a href="https://github.com/gitdeeper15/autopoietic">GitHub</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

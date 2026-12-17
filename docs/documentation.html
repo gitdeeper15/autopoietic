@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — Autopoietic Code Rewriting</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .docs-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .docs-sidebar {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding-right: 1rem;
+    border-right: 1px solid var(--border2);
+  }
+
+  .docs-sidebar h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+  }
+
+  .docs-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .docs-sidebar li { margin: 0; }
+
+  .docs-sidebar a {
+    display: block;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  .docs-sidebar a:hover {
+    background: rgba(52,152,219,0.06);
+    color: var(--white);
+  }
+
+  .docs-sidebar a.active {
+    background: rgba(142,68,173,0.1);
+    color: var(--violet2);
+    border-left-color: var(--violet2);
+  }
+
+  .docs-content h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .docs-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    margin: 3rem 0 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border2);
+    color: var(--violet2);
+  }
+
+  .docs-content h2:first-of-type {
+    margin-top: 1rem;
+    border-top: none;
+  }
+
+  .docs-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    margin: 1.8rem 0 0.6rem;
+    color: var(--white);
+  }
+
+  .docs-content p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+
+  .docs-content ul, .docs-content ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.9;
+  }
+
+  .docs-content li { margin-bottom: 0.35rem; }
+
+  .docs-content code {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    background: rgba(52,152,219,0.1);
+    padding: 0.12rem 0.4rem;
+    border-radius: 3px;
+    color: var(--teal2);
+  }
+
+  .docs-content pre {
+    background: rgba(3,8,16,0.95);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    overflow-x: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    white-space: pre;
+  }
+
+  .docs-content pre code {
+    background: transparent;
+    padding: 0;
+    color: var(--white);
+    font-size: inherit;
+  }
+
+  .docs-content blockquote {
+    border-left: 3px solid var(--violet2);
+    padding: 0.7rem 1.2rem;
+    margin: 1.5rem 0;
+    background: rgba(142,68,173,0.05);
+    border-radius: 0 8px 8px 0;
+    color: var(--white);
+    font-style: italic;
+    font-size: 0.88rem;
+  }
+
+  .docs-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.82rem;
+  }
+
+  .docs-content th {
+    background: var(--steel);
+    color: var(--white);
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.76rem;
+    border: 1px solid rgba(52,152,219,0.25);
+  }
+
+  .docs-content td {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.76rem;
+  }
+
+  .docs-content td:first-child {
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .callout {
+    background: rgba(196,124,26,0.08);
+    border: 1px solid rgba(196,124,26,0.3);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: 0.85rem;
+    color: var(--amber);
+    line-height: 1.7;
+  }
+
+  .callout.blue {
+    background: rgba(52,152,219,0.08);
+    border-color: rgba(52,152,219,0.3);
+    color: var(--blue2);
+  }
+
+  .callout.violet {
+    background: rgba(142,68,173,0.08);
+    border-color: rgba(142,68,173,0.3);
+    color: var(--violet2);
+  }
+
+  .callout.teal {
+    background: rgba(23,165,137,0.08);
+    border-color: rgba(23,165,137,0.3);
+    color: var(--teal2);
+  }
+
+  .callout strong { color: inherit; }
+
+  .key-value {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0.4rem 1rem;
+    font-size: 0.85rem;
+    margin: 1rem 0;
+  }
+
+  .key-value .k {
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+
+  .key-value .v {
+    color: var(--white);
+  }
+
+  @media (max-width: 900px) {
+    .docs-layout {
+      grid-template-columns: 1fr;
+    }
+    .docs-sidebar {
+      position: static;
+      max-height: none;
+      border-right: none;
+      border-bottom: 1px solid var(--border2);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    .docs-sidebar ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .docs-sidebar li { flex: 0 0 auto; }
+    .docs-sidebar a { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .key-value { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Autopoietic</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="documentation.html" class="active">Documentation</a></li>
+  </ul>
+  <a href="https://gitlab.com/gitdeeper15/autopoietic" class="nav-cta">View on GitLab</a>
+</nav>
+
+<main>
+<div class="docs-layout">
+
+<!-- ============================================================ -->
+<!-- SIDEBAR -->
+<!-- ============================================================ -->
+<aside class="docs-sidebar">
+  <h3>Documentation</h3>
+  <ul id="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#invariants">Invariants (S/T/B)</a></li>
+    <li><a href="#transforms">Transformations</a></li>
+    <li><a href="#sandbox">Sandbox</a></li>
+    <li><a href="#deployer">Deployer</a></li>
+    <li><a href="#api">API Reference</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#limits">Limits & Threats</a></li>
+    <li><a href="#structure">Repository Structure</a></li>
+    <li><a href="#author">Author & Citation</a></li>
+    <li><a href="#status">Status</a></li>
+  </ul>
+</aside>
+
+<!-- ============================================================ -->
+<!-- CONTENT -->
+<!-- ============================================================ -->
+<article class="docs-content">
+
+<h1>Autopoietic Code Rewriting — Documentation</h1>
+<p>
+  A complete reference for the Autopoietic Code Rewriting project:
+  architecture, invariants, transformations, sandbox, deployer,
+  tests, and current status.
+</p>
+
+<div class="callout violet">
+  <strong>Phase I complete.</strong> 118/118 tests passing at v0.2.0-implementation.
+  No pilot has been executed. State restoration fidelity is deferred to Phase III.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="overview">Overview</h2>
+
+<p>
+  <strong>Autopoietic Code Rewriting</strong> investigates the conditions
+  under which a software system can modify its own source-code representation
+  during runtime while preserving structural integrity, execution continuity,
+  and behavioral consistency.
+</p>
+
+<p>
+  The initial scope is deliberately restricted to <em>individual top-level
+  Python functions</em>, using LibCST for AST transformation and
+  multiprocessing for logical execution isolation.
+</p>
+
+<div class="key-value">
+  <span class="k">Project</span><span class="v">Autopoietic Code Rewriting</span>
+  <span class="k">Version</span><span class="v">0.2.0-implementation</span>
+  <span class="k">Phase</span><span class="v">Phase I — Verification Complete</span>
+  <span class="k">Scope</span><span class="v">Function-Level, Stateless, Python 3.11+</span>
+  <span class="k">Tests</span><span class="v">118/118 passing</span>
+  <span class="k">License</span><span class="v">MIT (code) · CC-BY-4.0 (docs)</span>
+</div>
+
+<blockquote>
+  "The ability to generate a modified program is separated from the
+  ability to establish its admissibility."
+</blockquote>
+
+<!-- ============================================================ -->
+<h2 id="architecture">Architecture</h2>
+
+<h3>Six-Stage Pipeline</h3>
+
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│  1. Extract      →  Load P₀, preserve source hash      │
+│  2. Analyze      →  Build dependency graph, symbol table│
+│  3. Transform    →  Produce candidate P₁ = T(P₀, θ)    │
+│  4. Sandbox      →  Execute P₁ in isolated process      │
+│  5. Verify       →  I_s ∧ I_t ∧ I_b + differential test │
+│  6. Deploy       →  Atomic swap or rollback             │
+└─────────────────────────────────────────────────────────┘</code></pre>
+
+<h3>Four Operational Dimensions</h3>
+
+<table>
+  <thead><tr><th>Dimension</th><th>Question</th><th>Evaluation</th></tr></thead>
+  <tbody>
+    <tr><td>Isolation</td><td>Can candidate execution be separated from the parent?</td><td>multiprocessing tests</td></tr>
+    <tr><td>Verification</td><td>Does P₁ satisfy defined acceptance conditions?</td><td>I_s ∧ I_t ∧ I_b</td></tr>
+    <tr><td>Transition Integrity</td><td>Can activation occur without partial deployment?</td><td>atomic swap</td></tr>
+    <tr><td>Recoverability</td><td>Can the previous state be restored?</td><td>rollback + SRF (deferred)</td></tr>
+  </tbody>
+</table>
+
+<div class="callout blue">
+  <strong>No dimension guarantees another.</strong> Successful rollback does
+  not imply complete state restoration. Structural validity does not imply
+  behavioral equivalence. Each dimension is measured independently.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="invariants">Invariants (S/T/B)</h2>
+
+<h3>Layer I_s — Syntactic (S1–S6)</h3>
+
+<table>
+  <thead><tr><th>Code</th><th>Condition</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>S1</td><td>P₁ parses as valid Module</td><td><code>cst.parse_module</code></td></tr>
+    <tr><td>S2</td><td>Exactly one top-level FunctionDef</td><td>node count</td></tr>
+    <tr><td>S3</td><td>Function name unchanged</td><td>name compare</td></tr>
+    <tr><td>S4</td><td>Signature unchanged</td><td>params compare</td></tr>
+    <tr><td>S5</td><td>No new decorators</td><td>decorator set</td></tr>
+    <tr><td>S6</td><td>No new imports inside function</td><td>Import scan</td></tr>
+  </tbody>
+</table>
+
+<h3>Layer I_t — Structural (T1–T5)</h3>
+
+<table>
+  <thead><tr><th>Code</th><th>Condition</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>T1</td><td>Every used Name has a binding</td><td>scope analysis</td></tr>
+    <tr><td>T2</td><td>No invalid dependency cycles</td><td>DFS cycle detection</td></tr>
+    <tr><td>T3</td><td>No orphan variables</td><td>liveness diff</td></tr>
+    <tr><td>T4</td><td>No new global statements</td><td>AST scan</td></tr>
+    <tr><td>T5</td><td>Local call targets resolve</td><td>symbol table</td></tr>
+  </tbody>
+</table>
+
+<h3>Layer I_b — Behavioral (B1–B4)</h3>
+
+<table>
+  <thead><tr><th>Code</th><th>Condition</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>B1</td><td>Return values match over corpus</td><td>differential test</td></tr>
+    <tr><td>B2</td><td>Exceptions match over corpus</td><td>differential test</td></tr>
+    <tr><td>B3</td><td>stdout traces match over corpus</td><td>differential test</td></tr>
+    <tr><td>B4</td><td>No new side effects</td><td>runtime enforcement</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>B4 scope.</strong> Monkeypatching blocks a specific allowlist of
+  side-effect entry points (open, os.system, subprocess.*, socket.socket,
+  urllib.request.urlopen). It detects <em>accidental</em> side effects
+  introduced by transformations. It is not a security sandbox against
+  hostile code.
+</div>
+
+<h3>Decision Policy</h3>
+
+<pre><code>Accept(P₁)     ⟺  I_s(P₁) ∧ I_t(P₁) ∧ I_b(P₁)
+Reject(P₁)     ⟺  ¬I_s ∨ ¬I_t ∨ ¬I_b
+Inconclusive   ≠  Accepted   # default to rejection when in doubt</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="transforms">Transformations</h2>
+
+<table>
+  <thead><tr><th>Transformation</th><th>Example</th><th>Invariant Tested</th></tr></thead>
+  <tbody>
+    <tr><td>Constant Folding</td><td><code>2 + 3 → 5</code></td><td>Syntactic + Behavioral</td></tr>
+    <tr><td>Algebraic Simplification</td><td><code>x * 1 → x</code></td><td>Structural + Behavioral</td></tr>
+    <tr><td>Dead Branch Elimination</td><td><code>if False: ... → removed</code></td><td>Structural</td></tr>
+    <tr><td>Local Variable Renaming</td><td><code>y → z</code> (scope-aware)</td><td>Structural</td></tr>
+  </tbody>
+</table>
+
+<div class="callout blue">
+  <strong>Excluded in Phase I.</strong> Function signature changes · imports ·
+  closures · decorators · cross-function dependencies · arbitrary external state.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="sandbox">Sandbox</h2>
+
+<h3>Isolation Model</h3>
+<p>
+  <code>sandbox/isolated_runner.py</code> uses <code>multiprocessing.Process</code>
+  for logical isolation. On Linux and Termux, the default start method is
+  <code>fork</code> (fast, shared memory).
+</p>
+
+<h3>API</h3>
+
+<pre><code>run_isolated(
+    source: str,
+    function_name: str,
+    args: tuple = (),
+    kwargs: dict | None = None,
+    timeout_sec: float = 1.0,
+    enforce_no_side_effects: bool = False,
+) -> ExecutionResult</code></pre>
+
+<h3>Differential Testing</h3>
+<p>
+  <code>sandbox/differential.py</code> compares P₀ and P₁ over a corpus,
+  observing return values (NaN-aware), exceptions, stdout, and timeouts.
+</p>
+
+<pre><code>differential_test(
+    p0_source: str,
+    p1_source: str,
+    function_name: str,
+    corpus: list[Input],
+    timeout_sec: float = 1.0,
+) -> DifferentialResult</code></pre>
+
+<div class="callout">
+  <strong>Isolation is not a security sandbox.</strong> multiprocessing
+  provides logical separation, not adversarial protection. Hostile code
+  is out of scope.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="deployer">Deployer</h2>
+
+<p>
+  <code>core/deployer.py</code> manages atomic swap between P₀ and candidates,
+  with explicit rollback and history.
+</p>
+
+<h3>API</h3>
+
+<pre><code>deployer = Deployer(initial_source=P₀, function_name="f")
+
+# Attempt atomic swap
+result = deployer.try_deploy(
+    candidate_source=P₁,
+    accept_condition=lambda: check_behavioral(...).passed,
+)
+# result.activated = True (swapped) or False (rejected)
+
+# Rollback to previous active source
+deployer.rollback()
+
+# Reset to original P₀
+deployer.reset()</code></pre>
+
+<div class="callout teal">
+  <strong>P₀ is immutable.</strong> The original source is always retained.
+  <code>history</code> is an immutable tuple of all deployed sources.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="api">API Reference</h2>
+
+<h3>core/extractor.py</h3>
+<ul>
+  <li><code>ExtractedFunction</code> — immutable extraction result</li>
+  <li><code>extract_from_source(source, function_name)</code></li>
+  <li><code>extract_from_file(path, function_name)</code></li>
+  <li><code>replace_function(module, name, new_func)</code></li>
+</ul>
+
+<h3>core/transformer.py</h3>
+<ul>
+  <li><code>ConstantFolding</code>, <code>AlgebraicSimplification</code>,
+      <code>DeadBranchElimination</code>, <code>LocalVariableRenaming</code></li>
+  <li><code>TransformationResult</code>, <code>TransformationError</code></li>
+</ul>
+
+<h3>invariants/</h3>
+<ul>
+  <li><code>syntactic.check_syntactic(p0_module, p1_module)</code></li>
+  <li><code>structural.check_structural(p0_func, p1_func)</code></li>
+  <li><code>behavioral.check_behavioral(p0_source, p1_source, function_name, corpus)</code></li>
+</ul>
+
+<h3>sandbox/</h3>
+<ul>
+  <li><code>isolated_runner.run_isolated(...)</code></li>
+  <li><code>differential.differential_test(...)</code></li>
+  <li><code>Input</code>, <code>Mismatch</code>, <code>DifferentialResult</code></li>
+</ul>
+
+<h3>core/deployer.py</h3>
+<ul>
+  <li><code>Deployer</code>, <code>DeploymentResult</code></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="tests">Tests</h2>
+
+<table>
+  <thead><tr><th>Module</th><th>Layer</th><th>Tests</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>core/extractor.py</td><td>Core — Extraction</td><td>3</td><td>PASS</td></tr>
+    <tr><td>core/transformer.py</td><td>Core — Transformation</td><td>4</td><td>PASS</td></tr>
+    <tr><td>core/deployer.py</td><td>Core — Deployment</td><td>19</td><td>PASS</td></tr>
+    <tr><td>invariants/syntactic.py</td><td>I_s (S1–S6)</td><td>22</td><td>PASS</td></tr>
+    <tr><td>invariants/structural.py</td><td>I_t (T1–T5)</td><td>23</td><td>PASS</td></tr>
+    <tr><td>invariants/behavioral.py</td><td>I_b (B1–B4)</td><td>18</td><td>PASS</td></tr>
+    <tr><td>sandbox/isolated_runner.py</td><td>Sandbox — Isolation</td><td>17</td><td>PASS</td></tr>
+    <tr><td>sandbox/differential.py</td><td>Sandbox — Differential</td><td>12</td><td>PASS</td></tr>
+    <tr><td><strong>Total</strong></td><td></td><td><strong>118</strong></td><td><strong>PASS</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>Running Tests</h3>
+
+<pre><code># All tests
+make test
+
+# Specific module
+python -m pytest tests/test_behavioral.py -v
+
+# Lint (flake8 + mypy)
+make lint</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="limits">Limits & Threats</h2>
+
+<h3>What Phase I Supports</h3>
+<ul>
+  <li>Transformation of individual top-level Python functions.</li>
+  <li>Three-layer verification (syntactic, structural, behavioral).</li>
+  <li>Logical isolation via multiprocessing.</li>
+  <li>Atomic swap + rollback for stateless functions.</li>
+</ul>
+
+<h3>What Phase I Does Not Support</h3>
+<ul>
+  <li><strong>Causal effects</strong> of rewriting on system behavior (needs pilot).</li>
+  <li><strong>Module-level</strong> or system-level rewriting.</li>
+  <li><strong>Stateful recovery</strong> — SRF is deferred to Phase III.</li>
+  <li><strong>Adversarial security</strong> — multiprocessing is not a hardened sandbox.</li>
+  <li><strong>Cross-language</strong> generalization.</li>
+</ul>
+
+<h3>Threats to Validity</h3>
+<table>
+  <thead><tr><th>Type</th><th>Concern</th><th>Mitigation</th></tr></thead>
+  <tbody>
+    <tr><td>Construct</td><td>Observation model determines what differential testing detects</td><td>Explicit corpus</td></tr>
+    <tr><td>Internal</td><td>Results may reflect implementation details</td><td>Fixed environment</td></tr>
+    <tr><td>External</td><td>Python-only results may not generalize</td><td>Scope restricted</td></tr>
+    <tr><td>Statistical</td><td>Pilot not yet run</td><td>Feasibility only</td></tr>
+    <tr><td>Security</td><td>multiprocessing is not hardened</td><td>Documented</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="structure">Repository Structure</h2>
+
+<pre><code>Autopoietic/
+├── README.md
+├── CHANGELOG.md
+├── VERSION
+├── LICENSE
+├── CITATION.cff
+├── pyproject.toml
+├── requirements.txt
+├── Makefile
+│
+├── core/
+│   ├── extractor.py              # P₀ → ExtractedFunction
+│   ├── transformer.py            # 4 transformations
+│   └── deployer.py               # atomic swap + rollback
+│
+├── invariants/
+│   ├── syntactic.py              # I_s: S1–S6
+│   ├── structural.py             # I_t: T1–T5
+│   └── behavioral.py             # I_b: B1–B4
+│
+├── sandbox/
+│   ├── isolated_runner.py        # multiprocessing
+│   └── differential.py           # P₀ vs P₁
+│
+├── tests/
+│   ├── test_extractor.py         # 3
+│   ├── test_transformer.py       # 4
+│   ├── test_deployer.py          # 19
+│   ├── test_syntactic.py         # 22
+│   ├── test_structural.py        # 23
+│   ├── test_behavioral.py        # 18
+│   ├── test_isolated_runner.py   # 17
+│   └── test_differential.py      # 12
+│
+├── DOCS/
+│   ├── invariants_spec.md
+│   └── experiment_protocol.md
+│
+└── PUBLICATION/
+    └── Netlify/public/           # This site
+        ├── index.html
+        ├── dashboard.html
+        ├── results.html
+        ├── documentation.html
+        └── assets/style.css</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="author">Author & Citation</h2>
+
+<div class="key-value">
+  <span class="k">Author</span><span class="v">Samir Baladi</span>
+  <span class="k">Email</span><span class="v"><a href="mailto:gitdeeper@gmail.com" style="color: var(--blue2);">gitdeeper@gmail.com</a></span>
+  <span class="k">ORCID</span><span class="v"><a href="https://orcid.org/0009-0003-8903-0029" style="color: var(--blue2);">0009-0003-8903-0029</a></span>
+  <span class="k">GitLab</span><span class="v"><a href="https://gitlab.com/gitdeeper15/autopoietic" style="color: var(--blue2);">gitdeeper15/autopoietic</a></span>
+  <span class="k">GitHub</span><span class="v"><a href="https://github.com/gitdeeper15/autopoietic" style="color: var(--blue2);">gitdeeper15/autopoietic</a></span>
+</div>
+
+<h3>Citation (BibTeX)</h3>
+
+<pre><code>@misc{autopoietic2026,
+  author = {Baladi, Samir},
+  title  = {Autopoietic Code Rewriting inside Isolated Execution
+            Environments: Stability Conditions, Structural Invariants,
+            and Controlled Runtime Transformation},
+  year   = {2026},
+  version = {0.2.0-implementation},
+  note   = {Phase I complete, no pilot executed},
+  url    = {https://gitlab.com/gitdeeper15/autopoietic}
+}</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="status">Status</h2>
+
+<table>
+  <thead><tr><th>Component</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Formal model</td><td>Defined</td></tr>
+    <tr><td>Architecture</td><td>Specified</td></tr>
+    <tr><td>Core (extractor + transformer + deployer)</td><td>Complete</td></tr>
+    <tr><td>Invariants (S1–S6, T1–T5, B1–B4)</td><td>Complete</td></tr>
+    <tr><td>Sandbox (isolation + differential)</td><td>Complete</td></tr>
+    <tr><td>Tests</td><td>118/118 passing</td></tr>
+    <tr><td>Pilot study</td><td>Not started</td></tr>
+    <tr><td>Module-level rewriting</td><td>Conditional</td></tr>
+    <tr><td>Stateful support (SRF)</td><td>Deferred</td></tr>
+  </tbody>
+</table>
+
+<div class="callout violet" style="margin-top: 2rem;">
+  <strong>Phase I complete. No pilot executed.</strong>
+  The implementation is verified, but empirical validation of the four
+  hypotheses (H1–H4) requires the pilot study (0.3.0-pilot), which has
+  not been conducted. All claims about the architecture are structural,
+  not empirical.
+</div>
+
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Autopoietic</div>
+        <p>Autopoietic Code Rewriting — Controlled Runtime AST Transformation inside Isolated Execution Environments.</p>
+        <p>Phase I complete. No pilot executed.</p>
+        <div class="footer-meta">
+          Version 0.2.0-implementation · AUTO-PROTO-01<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a></li>
+          <li><a href="https://github.com/gitdeeper15/autopoietic">GitHub</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/autopoietic">Bitbucket</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/autopoietic">Codeberg</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic/-/blob/main/RESEARCH_PAPER/">Research Paper</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © Autopoietic 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a>
+        <a href="https://github.com/gitdeeper15/autopoietic">GitHub</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sidebar active link highlighting on scroll
+document.addEventListener('DOMContentLoaded', function() {
+  const sections = document.querySelectorAll('h2[id]');
+  const links = document.querySelectorAll('.docs-sidebar a');
+
+  function highlight() {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < 150) current = section.id;
+    });
+    links.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', highlight);
+  highlight();
+});
+</script>
+
+</body>
+</html>

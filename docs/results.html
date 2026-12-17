@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results — Autopoietic Code Rewriting</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .results-section {
+    padding: 2.5rem 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .result-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .result-panel h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--violet2);
+  }
+
+  .result-panel .desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .status-big {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(142,68,173,0.08);
+    border: 1px solid rgba(142,68,173,0.3);
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+  }
+
+  .status-big .icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .status-big .text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.83rem;
+    line-height: 1.7;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+
+  .code-block {
+    background: rgba(16,22,34,0.7);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--white);
+    overflow-x: auto;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  .code-block .comment {
+    color: var(--muted);
+  }
+
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .badge-card {
+    background: rgba(16,22,34,0.5);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+
+  .badge-card .code {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--violet2);
+    margin-bottom: 0.4rem;
+  }
+
+  .badge-card .desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .criterion {
+    background: rgba(16,22,34,0.5);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 1.2rem;
+  }
+
+  .criterion .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .criterion .value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--blue), var(--violet2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .criterion .sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Autopoietic</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="results.html" class="active">Results</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://gitlab.com/gitdeeper15/autopoietic" class="nav-cta">View on GitLab</a>
+</nav>
+
+<main>
+
+<section class="results-section">
+  <div class="section-label">Verification Results</div>
+  <h1 class="section-title">Layer-by-Layer Results</h1>
+  <p class="section-desc">
+    Detailed breakdown of the three verification layers (Syntactic, Structural,
+    Behavioral), failure codes, transition criteria, and implementation metrics.
+    All results reflect Phase I at <code>v0.2.0-implementation</code>.
+  </p>
+
+  <!-- SUMMARY -->
+  <div class="result-panel">
+    <h3>Summary</h3>
+    <div class="status-big">
+      <div class="icon">✅</div>
+      <div class="text">
+        <strong>Phase I Complete:</strong> 118/118 tests passing · flake8 = 0 errors ·
+        all 3 invariant layers implemented and verified.
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER I_s -->
+  <div class="result-panel">
+    <h3>Layer I_s — Syntactic Invariants (S1–S6)</h3>
+    <p class="desc">
+      Formal validity of the transformed program representation.
+      Verified via LibCST parser and signature comparison.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Condition</th>
+            <th>Check</th>
+            <th>Tests</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>S1</td><td>P₁ parses as valid Module</td><td><code>cst.parse_module</code></td><td>2</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>S2</td><td>Exactly one top-level FunctionDef</td><td>node count</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>S3</td><td>Function name unchanged</td><td>name compare</td><td>2</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>S4</td><td>Signature unchanged</td><td>params compare</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>S5</td><td>No new decorators</td><td>decorator set</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>S6</td><td>No new imports inside function</td><td>Import scan</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr style="font-weight:bold;"><td colspan="3">Composite verdict</td><td>5</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LAYER I_t -->
+  <div class="result-panel">
+    <h3>Layer I_t — Structural Invariants (T1–T5)</h3>
+    <p class="desc">
+      Relational integrity of the transformed program.
+      Verified via dependency graph analysis and scope resolution.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Condition</th>
+            <th>Check</th>
+            <th>Tests</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>T1</td><td>Every used Name has a binding</td><td>scope analysis</td><td>5</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>T2</td><td>No invalid dependency cycles</td><td>DFS cycle detection</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>T3</td><td>No orphan variables</td><td>liveness diff</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>T4</td><td>No new global statements</td><td>AST scan</td><td>3</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>T5</td><td>Local call targets resolve</td><td>symbol table</td><td>4</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr style="font-weight:bold;"><td colspan="3">Composite verdict</td><td>5</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LAYER I_b -->
+  <div class="result-panel">
+    <h3>Layer I_b — Behavioral Invariants (B1–B4)</h3>
+    <p class="desc">
+      Observable behavior over a defined corpus.
+      B1–B3 use differential testing; B4 uses runtime enforcement.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Condition</th>
+            <th>Check</th>
+            <th>Tests</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>B1</td><td>Return values match</td><td>differential test</td><td>2</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>B2</td><td>Exceptions match</td><td>differential test</td><td>2</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>B3</td><td>stdout traces match</td><td>differential test</td><td>2</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>B4</td><td>No new side effects</td><td>runtime enforcement</td><td>7</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr style="font-weight:bold;"><td colspan="3">Composite verdict</td><td>5</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem; padding:0.8rem 1rem; background:rgba(196,124,26,0.08); border:1px solid rgba(196,124,26,0.3); border-radius:8px; font-family:'DM Mono',monospace; font-size:0.76rem; color:var(--amber); line-height:1.6;">
+      ⚠ B4 scope: Monkeypatching is not a security sandbox. It detects
+      <em>accidental</em> side effects introduced by transformations,
+      not hostile code.
+    </div>
+  </div>
+
+  <!-- DECISION POLICY -->
+  <div class="result-panel">
+    <h3>Decision Policy</h3>
+    <p class="desc">The admissibility condition for any candidate P₁.</p>
+    <div class="code-block">
+<span class="comment"># Acceptance</span>
+Accept(P₁)     ⟺  I_s(P₁) ∧ I_t(P₁) ∧ I_b(P₁)
+
+<span class="comment"># Rejection</span>
+Reject(P₁)     ⟺  ¬I_s ∨ ¬I_t ∨ ¬I_b
+
+<span class="comment"># Golden rule</span>
+Inconclusive   ≠  Accepted   <span class="comment"># default to rejection when in doubt</span>
+    </div>
+  </div>
+
+  <!-- FAILURE CODES -->
+  <div class="result-panel">
+    <h3>Failure Codes</h3>
+    <p class="desc">Each rejection returns a specific failure code for debugging.</p>
+    <div class="badge-grid">
+      <div class="badge-card">
+        <div class="code">syntactic:parse</div>
+        <div class="desc">P₁ does not parse as valid Python.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">syntactic:signature</div>
+        <div class="desc">Function signature changed.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">structural:undefined_name</div>
+        <div class="desc">A name is used without a binding.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">structural:cycle</div>
+        <div class="desc">An invalid dependency cycle was detected.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">behavioral:return_mismatch</div>
+        <div class="desc">Return value differs from P₀.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">behavioral:exception_mismatch</div>
+        <div class="desc">Exception differs from P₀.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">behavioral:timeout</div>
+        <div class="desc">Timeout exceeded during differential test.</div>
+      </div>
+      <div class="badge-card">
+        <div class="code">behavioral:side_effect</div>
+        <div class="desc">A blocked side effect was triggered (B4).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSITION CRITERIA -->
+  <div class="result-panel">
+    <h3>Transition Criteria — Function to Module Level</h3>
+    <p class="desc">
+      Extending to module-level rewriting is <em>conditional</em>.
+      All four criteria must be met during the pilot study.
+    </p>
+    <div class="criteria-grid">
+      <div class="criterion">
+        <div class="label">Mechanism Stability</div>
+        <div class="value">TSR ≥ 90%</div>
+        <div class="sub">on valid transformations</div>
+      </div>
+      <div class="criterion">
+        <div class="label">Unsafe Detection</div>
+        <div class="value">UDR ≥ 95%</div>
+        <div class="sub">on injected failures</div>
+      </div>
+      <div class="criterion">
+        <div class="label">Computational Cost</div>
+        <div class="value">OH ≤ 2×</div>
+        <div class="sub">overhead vs baseline</div>
+      </div>
+      <div class="criterion">
+        <div class="label">Recovery Fidelity</div>
+        <div class="value">SRF = 100%</div>
+        <div class="sub">in controlled tests</div>
+      </div>
+    </div>
+    <div style="margin-top:1rem; padding:0.8rem 1rem; background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.3); border-radius:8px; font-family:'DM Mono',monospace; font-size:0.76rem; color:var(--blue2); line-height:1.6;">
+      ℹ These are <em>proposed engineering gates</em> for this research,
+      not established scientific laws. They will be revised based on
+      baseline calibration.
+    </div>
+  </div>
+
+  <!-- HYPOTHESES -->
+  <div class="result-panel">
+    <h3>Hypotheses</h3>
+    <p class="desc">Four hypotheses are defined for empirical evaluation.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Statement</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>H1</td><td>Isolated candidate execution reduces failure propagation compared to non-isolated execution.</td><td><span class="badge badge-warn">Not yet tested</span></td></tr>
+          <tr><td>H2</td><td>Structural validation combined with differential testing detects more injected behavioral regressions than structural validation alone.</td><td><span class="badge badge-warn">Not yet tested</span></td></tr>
+          <tr><td>H3</td><td>Controlled activation and rollback reduce deployment disruption compared to conventional replacement.</td><td><span class="badge badge-warn">Not yet tested</span></td></tr>
+          <tr><td>H4</td><td>Successful rollback does not necessarily imply complete restoration of required execution state.</td><td><span class="badge badge-warn">Not yet tested</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem; padding:0.8rem 1rem; background:rgba(196,124,26,0.08); border:1px solid rgba(196,124,26,0.3); border-radius:8px; font-family:'DM Mono',monospace; font-size:0.76rem; color:var(--amber); line-height:1.6;">
+      ⚠ Numerical thresholds will be established after baseline measurements
+      and pilot calibration, not assumed before.
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="result-panel">
+    <h3>Metrics (Defined, Not Yet Measured)</h3>
+    <p class="desc">The pilot will collect the following metrics.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Definition</th>
+            <th>Measurement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TSR</td><td>Transformation Success Rate</td><td>decision count</td></tr>
+          <tr><td>UDR</td><td>Unsafe-change Detection Rate</td><td>failure injection</td></tr>
+          <tr><td>FPR</td><td>False Positive Rate</td><td>ground-truth compare</td></tr>
+          <tr><td>FNR</td><td>False Negative Rate</td><td>ground-truth compare</td></tr>
+          <tr><td>OH</td><td>Runtime Overhead</td><td><code>time.perf_counter</code></td></tr>
+          <tr><td>MTTR</td><td>Mean Time to Recovery</td><td>rollback timing</td></tr>
+          <tr><td>SRF</td><td>State Restoration Fidelity</td><td>deferred (Phase III)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LIMITATIONS -->
+  <div class="result-panel">
+    <h3>Threats to Validity</h3>
+    <p class="desc">Explicit limitations of the current scope.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Concern</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Construct</td><td>Observation model determines what differential testing can detect</td><td>Explicit corpus + documented observables</td></tr>
+          <tr><td>Internal</td><td>Results may reflect implementation details</td><td>Fixed hardware, versions, workloads</td></tr>
+          <tr><td>External</td><td>Python-only results may not generalize</td><td>Scope explicitly restricted</td></tr>
+          <tr><td>Statistical</td><td>Pilot too small for general claims</td><td>Feasibility only; variance for future study</td></tr>
+          <tr><td>Security</td><td>Multiprocessing is not a hardened sandbox</td><td>Documented; not claimed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Autopoietic</div>
+        <p>Autopoietic Code Rewriting — Controlled Runtime AST Transformation inside Isolated Execution Environments.</p>
+        <p>Phase I complete. No pilot executed.</p>
+        <div class="footer-meta">
+          Version 0.2.0-implementation · AUTO-PROTO-01<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a></li>
+          <li><a href="https://github.com/gitdeeper15/autopoietic">GitHub</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/autopoietic">Bitbucket</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/autopoietic">Codeberg</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://gitlab.com/gitdeeper15/autopoietic/-/blob/main/RESEARCH_PAPER/">Research Paper</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © Autopoietic 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://gitlab.com/gitdeeper15/autopoietic">GitLab</a>
+        <a href="https://github.com/gitdeeper15/autopoietic">GitHub</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
